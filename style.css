@@ -1,0 +1,39 @@
+
+body {
+  width: 300px;
+  padding: 15px;
+  background: #10131c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #55aaff;
+}
+
+p {
+  text-align: center;
+  color: #aaa;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+
+button {
+  background: #2585ff;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+canvas {
+  width: 100%;
+  margin-top: 10px;
+  display: none;
+}
