@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Faizal HiRes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Faizal HiRes</h2>
+  <p>Upgrade your images to HD</p>
+
+  <input type="file" id="imageInput" accept="image/*">
+
+  <label>Upscale Quality</label>
+  <select id="scale">
+    <option value="2">2x HD</option>
+    <option value="4">4x Ultra HD</option>
+  </select>
+
+  <button id="upscale">Upscale Image</button>
+
+  <p id="status">Select an image to start</p>
+
+  <canvas id="canvas"></canvas>
+
+  <button id="download" disabled>
+    Download HD Image
+  </button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
