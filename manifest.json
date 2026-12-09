@@ -1,0 +1,28 @@
+{
+  "id": "com.faizal.hires",
+  "name": "Faizal Hi-Res",
+  "version": "1.0.0",
+  "resources": ["search", "stream"],
+  "settings": [
+    {
+      "key": "quality",
+      "type": "select",
+      "label": "Audio Quality",
+      "default": "max",
+      "options": [
+        {
+          "value": "max",
+          "label": "Maximum Quality"
+        },
+        {
+          "value": "hires",
+          "label": "Hi-Res 24-bit"
+        },
+        {
+          "value": "lossless",
+          "label": "FLAC Lossless 16-bit"
+        }
+      ]
+    }
+  ]
+}
