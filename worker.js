@@ -1,25 +1,42 @@
-async function handleStream(request, track) {
+async function handleSearch(request, env) {
   const url = new URL(request.url);
-  const quality = url.searchParams.get("quality") || "lossless";
+  const query = url.searchParams.get("q");
 
-  const audio = await getLicensedAudio(track.id, quality);
-
-  if (!audio) {
-    return Response.json(
-      { error: "Audio not available" },
-      { status: 404 }
-    );
+  if (!query || query.trim().length === 0) {
+    return Response.json({
+      results: []
+    });
   }
 
-  return Response.json({
-    url: audio.url,
-    format: "flac",
-    codec: "flac",
-    container: "flac",
-    manifest: "none",
-    encrypted: false,
-    sampleRate: audio.sampleRate,
-    bitDepth: audio.bitDepth,
-    bitrate: audio.bitrate
-  });
+  try {
+    const response = await fetch(
+      `${env.CATALOG_API_URL}?q=${encodeURIComponent(query)}`,
+      {
+        headers: {
+          "Authorization": `Bearer ${env.CATALOG_API_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Search provider error");
+    }
+
+    const data = await response.json();
+
+    return Response.json({
+      results: (data.results || []).map(track => ({
+        id: String(track.id),
+        title: track.title,
+        artist: track.artist,
+        album: track.album,
+        artwork: track.artwork
+      }))
+    });
+
+  } catch (error) {
+    return Response.json({
+      error: "Search failed"
+    }, { status: 502 });
+  }
 }
