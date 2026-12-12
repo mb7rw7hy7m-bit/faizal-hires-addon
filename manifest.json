@@ -1,7 +1,7 @@
 {
   "id": "com.faizal.hires",
   "name": "Faizal Hi-Res",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "resources": [
     "search",
     "stream"
@@ -19,15 +19,15 @@
         },
         {
           "value": "hires",
-          "label": "Hi-Res 24-bit"
+          "label": "Hi-Res FLAC 24-bit"
         },
         {
           "value": "lossless",
-          "label": "FLAC Lossless 16-bit"
+          "label": "Lossless FLAC 16-bit"
         },
         {
           "value": "high",
-          "label": "AAC 320kbps"
+          "label": "High Quality AAC"
         }
       ]
     }
